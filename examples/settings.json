@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash|mcp__.*",
+        "hooks": [{ "type": "command", "onFailure": "block",
+          "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/side-effect-guard.py\"" }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Bash|mcp__.*",
+        "hooks": [{ "type": "command",
+          "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/side-effect-guard.py\"" }] }
+    ],
+    "PostToolUseFailure": [
+      { "matcher": "Bash|mcp__.*",
+        "hooks": [{ "type": "command",
+          "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/side-effect-guard.py\"" }] }
+    ]
+  }
+}
